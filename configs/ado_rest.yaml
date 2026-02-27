@@ -1,0 +1,64 @@
+name: ado-rest
+input_dir: docs_raw/learn.microsoft.com
+output_dir: docs_prepped
+
+filters:
+  include_path_regex: []
+  exclude_path_regex:
+    - "/previous-versions/"
+    - "/search"
+    - "/resources/"
+  exclude_markdown_regex:
+    - "^In this article$"
+
+normalization:
+  strip_front_matter: false
+  remove_common_sections:
+    - "In this article"
+    - "Related"
+    - "Feedback"
+    - "Next steps"
+  fix_relative_links: true
+  collapse_blank_lines: true
+
+dedupe:
+  method: "content_hash"   # content_hash | simhash
+  near_dupe: false
+  simhash_threshold: 4     # max Hamming distance for near-duplicates
+
+metadata_extraction:
+  infer_service_area: true
+  infer_http_method_and_route: true
+  infer_api_version: true
+  title_sources:
+    - "front_matter.title"
+    - "h1"
+  url_sources:
+    - "front_matter.source_url"
+    - "first_link_matching:learn.microsoft.com"
+
+chunking:
+  strategy: "by_heading"
+  max_chars: 6000
+  min_chars: 800
+  overlap_chars: 400
+  preserve_code_blocks: true
+  include_heading_path: true
+
+indexing:
+  sqlite_fts: true
+  vector:
+    enabled: false           # v1 default false; keep optional
+    backend: "chroma"        # chroma | faiss
+    embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+ranking:
+  hybrid: false
+  bm25_weight: 0.7
+  semantic_weight: 0.3
+
+packs:
+  max_chunks: 14
+  max_total_chars: 45000
+  include_endpoint_catalog: true
+  include_examples_first: true

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc-indexer"
+version = "0.1.0"
+description = "Local indexing and data preparation tool for AI-assisted SDK development"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.12",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "mcp>=1.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+vector = [
+    "chromadb>=0.4",
+    "faiss-cpu>=1.7",
+    "sentence-transformers>=2.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+doc-indexer = "doc_indexer.cli:app"
+ado-docs-mcp = "ado_docs_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

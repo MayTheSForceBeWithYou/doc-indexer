@@ -1,0 +1,3 @@
+[console_scripts]
+ado-docs-mcp = ado_docs_mcp.server:main
+doc-indexer = doc_indexer.cli:app

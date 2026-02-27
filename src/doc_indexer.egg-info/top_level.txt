@@ -1,0 +1,2 @@
+ado_docs_mcp
+doc_indexer
